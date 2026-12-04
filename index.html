@@ -94,9 +94,16 @@ main{max-width:1000px;margin:0 auto;padding-block:24px 120px}
 .code{font-size:clamp(48px,10vw,84px);font-weight:700;letter-spacing:.12em;color:var(--blue);background:var(--hi);display:inline-block;padding:4px 24px;border-radius:12px;margin:8px 0;font-variant-numeric:tabular-nums}
 .warn{color:var(--no);font-weight:500}
 /* whiteboard */
-#wb{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{--wbw:min(46vw,640px);--wbh:45vh}
+#wb{position:fixed;top:0;right:0;bottom:0;width:var(--wbw);z-index:40;background:var(--bg);display:flex;flex-direction:column;border-left:2px solid var(--blue);box-shadow:-6px 0 18px rgba(20,27,51,.12);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#wb.full{width:auto;left:0;border-left:0}
+body.wbo{padding-right:var(--wbw)}
+body.wbo .nav{right:var(--wbw)}
+body.wbo .split{grid-template-columns:minmax(0,1fr)}
+body.wbo #calc{right:calc(var(--wbw) + 16px)}
+.wbbar .btn{min-height:40px;padding:0 14px}
 .wbbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
-.wbq{flex:1 1 260px;font-size:15px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wbq{flex:1 1 100%;order:-1;font-size:15px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sw{width:36px;height:36px;border-radius:50%;border:3px solid var(--card);outline:2px solid var(--line);padding:0}
 .sw.sel{outline:3px solid var(--blue)}
 #wbc{flex:1;width:100%;touch-action:none;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;cursor:crosshair}
@@ -114,6 +121,7 @@ main{max-width:1000px;margin:0 auto;padding-block:24px 120px}
 .keys button.eq{background:#ffd23f;color:#141b33;font-weight:700}
 .keys button.cl{background:#b8364a}
 .keys button:active{filter:brightness(1.25)}
+@media(max-width:800px){#wb{top:auto;left:0;width:auto;height:var(--wbh);border-left:0;border-top:2px solid var(--blue);box-shadow:0 -6px 18px rgba(20,27,51,.12)}#wb.full{top:0;height:auto}body.wbo{padding-right:0;padding-bottom:var(--wbh)}body.wbo .nav{right:0;bottom:var(--wbh)}body.wbo main{padding-bottom:80px}body.wbo header{position:static}body.wbo .dots{display:none}.wbbar strong{display:none}body.wbo #calc{right:8px;bottom:calc(var(--wbh) + 72px)}}
 @media(max-width:700px){.split{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}.tbtn span{display:none}.tally b{font-size:26px}#calc{left:8px;right:8px;width:auto;bottom:calc(72px + env(safe-area-inset-bottom,0px))}.keys button{min-height:38px}}
 </style>
 
@@ -139,7 +147,6 @@ main{max-width:1000px;margin:0 auto;padding-block:24px 120px}
 <div id="wb" hidden>
   <div class="wbbar">
     <strong>Whiteboard</strong>
-    <span class="wbq" id="wbq"></span>
     <button class="sw sel" data-c="ink" style="background:var(--ink)" aria-label="Pen"></button>
     <button class="sw" data-c="#1f47d6" style="background:#1f47d6" aria-label="Blue pen"></button>
     <button class="sw" data-c="#d62839" style="background:#d62839" aria-label="Red pen"></button>
@@ -147,6 +154,7 @@ main{max-width:1000px;margin:0 auto;padding-block:24px 120px}
     <button class="small" id="eraser">Eraser</button>
     <button class="small" id="wbUndo">Undo</button>
     <button class="small" id="wbClear">Clear</button>
+    <button class="small" id="wbSize">Full screen</button>
     <button class="btn" id="wbClose">Close</button>
   </div>
   <canvas id="wbc"></canvas>
@@ -286,11 +294,12 @@ const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.client
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);cur={c:pen,e:erase,p:[pt(e)]};wbDraw()};
 cv.onpointermove=e=>{if(!cur)return;cur.p.push(pt(e));wbDraw()};
 cv.onpointerup=cv.onpointercancel=()=>{if(!cur)return;st.wb[Math.min(st.cur,N-1)].push(cur);cur=null;save();wbDraw()};
-function wbOpen(){const i=Math.min(st.cur,N-1);$('wbq').textContent=`Question ${i+1}: `+($('slide').querySelector('.prompt')?.textContent||Q[i].p.replace(/<[^>]+>/g,' '));wbSize()}
-function toggleWb(on){$('wb').hidden=!on;$('wbBtn').setAttribute('aria-pressed',on);if(on)wbOpen()}
+function wbOpen(){const i=Math.min(st.cur,N-1);wbSize()}
+function toggleWb(on){$('wb').hidden=!on;document.body.classList.toggle('wbo',on);if(!on){$('wb').classList.remove('full');$('wbSize').textContent='Full screen'}$('wbBtn').setAttribute('aria-pressed',on);if(on)wbOpen()}
 $('wbBtn').onclick=()=>toggleWb($('wb').hidden);$('wbClose').onclick=()=>toggleWb(false);
 document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{pen=b.dataset.c;erase=false;$('eraser').classList.remove('sel');$('eraser').style.borderColor='';document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('sel',x===b))});
 $('eraser').onclick=()=>{erase=true;$('eraser').style.borderColor='var(--blue)';document.querySelectorAll('.sw').forEach(x=>x.classList.remove('sel'))};
+$('wbSize').onclick=()=>{const f=$('wb').classList.toggle('full');$('wbSize').textContent=f?'Side by side':'Full screen';wbSize()};
 $('wbUndo').onclick=()=>{st.wb[Math.min(st.cur,N-1)].pop();save();wbDraw()};
 $('wbClear').onclick=()=>{st.wb[Math.min(st.cur,N-1)]=[];save();wbDraw()};
 const wro=new ResizeObserver(()=>{if(!$('wb').hidden)wbSize()});wro.observe(cv);

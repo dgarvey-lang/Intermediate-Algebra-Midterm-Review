@@ -5,7 +5,7 @@ An interactive practice review for the Intermediate Algebra midterm (Midterm Rev
 ## What students get
 - **Help button.** Up to 3 hints per question.
 - **Check answer.** Each question gets one try. Then it shows the correct answer and the worked steps.
-- **Whiteboard.** Pens, eraser, undo and clear. Each question has its own board.
+- **Whiteboard.** Opens beside the question (below it on phones), with a Full screen option. Pens, eraser, undo and clear. Each question has its own board.
 - **Scientific calculator.** Trig (degrees or radians), logs, roots, powers, factorial, π, e and Ans.
 - **Graphing grid** for questions 7 and 8. Tap to plot points. Every 2 points draw a line.
 - **5-digit code** on the Finish slide. The teacher decodes it into questions answered, right and wrong.
