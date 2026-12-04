@@ -52,7 +52,7 @@ main{max-width:1000px;margin:0 auto;padding-block:24px 120px}
 .opts.one{grid-template-columns:minmax(0,1fr)}
 .gopt{flex-direction:column;align-items:flex-start;padding:10px}
 .gopt span{width:100%}
-.gopt svg{display:block;width:100%;height:auto;max-width:240px;margin:0 auto}
+.gopt svg{display:block;width:100%;height:auto;max-width:380px;margin:0 auto}
 .gfig{display:block;width:100%;height:auto;max-width:420px;margin:0 auto}
 .nfig{display:block;width:100%;max-width:520px;height:auto}
 .vt{border-collapse:collapse;font-size:22px;font-variant-numeric:tabular-nums}
@@ -212,7 +212,7 @@ function gsvg(o){
   return s+'</svg>';
 }
 const L=(mm,b)=>x=>mm*x+b;
-const G10=(lines)=>gsvg({x:[-10,10],y:[-10,10],f:lines.map(([a,b])=>L(a,b))});
+const G10=(lines)=>gsvg({x:[-10,10],y:[-10,10],lab:2,f:lines.map(([a,b])=>L(a,b))});
 /* number line: kind 'out' (two rays) or 'in' (segment) */
 function nline(kind,a,b,closed){
   const X=v=>20+(v+5)*32,y=26;let s=`<svg class="nfig" viewBox="0 0 360 52"><line x1="6" y1="${y}" x2="354" y2="${y}" stroke="var(--ink)" stroke-width="1.5"/>`;
