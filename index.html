@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Midterm Review Practice</title>
+<title>Midterm Review 2026</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
@@ -32,8 +32,8 @@ h1 small{display:block;font-size:14px;font-weight:400;color:var(--mute);letter-s
 .tbtn:hover{border-color:var(--blue)}
 .tbtn svg{width:20px;height:20px}
 .tbtn[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
-.dots{display:flex;gap:6px;flex-wrap:wrap;max-width:1000px;margin:10px auto 0}
-.dot{width:34px;height:34px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);font-size:13px;font-weight:500;display:grid;place-items:center;padding:0}
+.dots{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:3px 3px 6px;scrollbar-width:thin;max-width:1000px;margin:10px auto 0}
+.dot{flex:none;width:34px;height:34px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);font-size:13px;font-weight:500;display:grid;place-items:center;padding:0}
 .dot.cur{outline:3px solid var(--blue);outline-offset:1px}
 .dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}
 .dot.no{background:var(--no);border-color:var(--no);color:#fff}
@@ -47,6 +47,32 @@ main{max-width:1000px;margin:0 auto;padding-block:24px 120px}
 .sys{display:inline-grid;gap:4px;border-left:3px solid var(--blue);padding-left:16px}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.72em;line-height:1.05;margin:0 2px}
 .fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.ins{font-size:17px;margin:6px 0 0}
+.note{color:var(--mute);font-size:14px;margin:10px 0 0}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.gopt{flex-direction:column;align-items:flex-start;padding:10px}
+.gopt span{width:100%}
+.gopt svg{display:block;width:100%;height:auto;max-width:240px;margin:0 auto}
+.gfig{display:block;width:100%;height:auto;max-width:420px;margin:0 auto}
+.nfig{display:block;width:100%;max-width:520px;height:auto}
+.vt{border-collapse:collapse;font-size:22px;font-variant-numeric:tabular-nums}
+.vt th,.vt td{border:1.5px solid var(--line);padding:4px 22px;text-align:center}
+.vt th{background:var(--blueSoft);color:var(--blue)}
+.parts{display:grid;border-top:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.plab{font-weight:500}
+.split3 .prow{grid-template-columns:minmax(0,1fr);gap:6px}
+.split3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'h f' 'r f';column-gap:28px;align-items:start}
+.sh{grid-area:h}.sf{grid-area:f}.sr{grid-area:r}
+.split3 .opts{grid-template-columns:minmax(0,1fr)}
+.btn{white-space:nowrap}
+.pf{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pf .pre{font-size:20px}
+.chs{display:flex;flex-wrap:wrap;gap:8px}
+.pin{font:inherit;font-size:19px;width:4.2em;min-height:46px;padding:4px 8px;text-align:center;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.pin:focus{outline:none;border-color:var(--blue)}
+.pin.right,.kind.right{border-color:var(--ok);background:var(--okSoft);color:var(--ink)}
+.pin.wrong,.kind.wrong{border-color:var(--no);background:var(--noSoft);color:var(--ink)}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .opt{display:flex;align-items:center;gap:12px;min-height:60px;padding:12px 16px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-size:clamp(18px,2.4vw,22px);text-align:left}
 .opt b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--blueSoft);color:var(--blue);font-size:14px}
@@ -68,7 +94,8 @@ main{max-width:1000px;margin:0 auto;padding-block:24px 120px}
 .fields input.xy{width:5em;text-align:center}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
 .graph{border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--bg)}
-.graph svg{display:block;width:100%;height:auto;touch-action:manipulation;cursor:crosshair}
+.graph svg{display:block;width:100%;height:auto}
+#graph svg{touch-action:manipulation;cursor:crosshair}
 .gbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:14px;color:var(--mute)}
 .small{min-height:36px;padding:0 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);font-size:14px}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
@@ -99,7 +126,7 @@ body{--wbw:min(46vw,640px);--wbh:45vh}
 #wb.full{width:auto;left:0;border-left:0}
 body.wbo{padding-right:var(--wbw)}
 body.wbo .nav{right:var(--wbw)}
-body.wbo .split{grid-template-columns:minmax(0,1fr)}
+body.wbo .split3{grid-template-columns:minmax(0,1fr);grid-template-areas:'h' 'f' 'r'}
 body.wbo #calc{right:calc(var(--wbw) + 16px)}
 .wbbar .btn{min-height:40px;padding:0 14px}
 .wbbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
@@ -122,12 +149,12 @@ body.wbo #calc{right:calc(var(--wbw) + 16px)}
 .keys button.cl{background:#b8364a}
 .keys button:active{filter:brightness(1.25)}
 @media(max-width:800px){#wb{top:auto;left:0;width:auto;height:var(--wbh);border-left:0;border-top:2px solid var(--blue);box-shadow:0 -6px 18px rgba(20,27,51,.12)}#wb.full{top:0;height:auto}body.wbo{padding-right:0;padding-bottom:var(--wbh)}body.wbo .nav{right:0;bottom:var(--wbh)}body.wbo main{padding-bottom:80px}body.wbo header{position:static}body.wbo .dots{display:none}.wbbar strong{display:none}body.wbo #calc{right:8px;bottom:calc(var(--wbh) + 72px)}}
-@media(max-width:700px){.split{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}.tbtn span{display:none}.tally b{font-size:26px}#calc{left:8px;right:8px;width:auto;bottom:calc(72px + env(safe-area-inset-bottom,0px))}.keys button{min-height:38px}}
+@media(max-width:700px){.split3{grid-template-columns:minmax(0,1fr);grid-template-areas:'h' 'f' 'r'}.sf{margin-bottom:18px}.prow{grid-template-columns:minmax(0,1fr);gap:6px}.split{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}.tbtn span{display:none}.tally b{font-size:26px}#calc{left:8px;right:8px;width:auto;bottom:calc(72px + env(safe-area-inset-bottom,0px))}.keys button{min-height:38px}.opts.gopts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
 <header class="wrap">
   <div class="hrow">
-    <h1>Midterm Review<small>Intermediate Algebra · 12 practice questions</small></h1>
+    <h1>Midterm Review<small>Intermediate Algebra · January 2026 midterm practice · 32 questions</small></h1>
     <div class="tools">
       <button class="tbtn" id="wbBtn" aria-pressed="false" title="Whiteboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21l3.5-1 11-11-2.5-2.5-11 11L3 21z"/><path d="M14 5l2.5-2.5 2.5 2.5L16.5 7.5"/></svg><span>Whiteboard</span></button>
       <button class="tbtn" id="calcBtn" aria-pressed="false" title="Calculator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg><span>Calculator</span></button>
@@ -169,120 +196,196 @@ body.wbo #calc{right:calc(var(--wbw) + 16px)}
 <script>
 {
 const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
-const S1='Simplify each expression.',S2='Factor the common factor out of the expression.',S3='Solve the system by graphing.',S4='Solve the system by substitution.',S5='Word problem: write a system and solve.';
+let gid=0;
+/* static graph: x/y ranges, curves, label step */
+function gsvg(o){
+  const [x0,x1]=o.x,[y0,y1]=o.y,U=Math.min(300/(x1-x0),300/(y1-y0)),Wd=(x1-x0)*U,Ht=(y1-y0)*U,P=18,W=Wd+2*P,H=Ht+2*P;
+  const X=x=>P+(x-x0)*U,Y=y=>P+(y1-y)*U,id='c'+(gid++),ls=o.lab||5,cols=['var(--blue)','var(--no)'];
+  let s=`<svg class="gfig" viewBox="0 0 ${W} ${H}" role="img"><clipPath id="${id}"><rect x="${P}" y="${P}" width="${Wd}" height="${Ht}"/></clipPath>`;
+  for(let x=x0;x<=x1;x++)s+=`<line x1="${X(x)}" y1="${P}" x2="${X(x)}" y2="${P+Ht}" stroke="var(--line)" stroke-width="1"/>`;
+  for(let y=y0;y<=y1;y++)s+=`<line x1="${P}" y1="${Y(y)}" x2="${P+Wd}" y2="${Y(y)}" stroke="var(--line)" stroke-width="1"/>`;
+  const ax=Math.max(x0,Math.min(x1,0)),ay=Math.max(y0,Math.min(y1,0));
+  s+=`<line x1="${P-6}" y1="${Y(ay)}" x2="${P+Wd+6}" y2="${Y(ay)}" stroke="var(--ink)" stroke-width="1.6"/><line x1="${X(ax)}" y1="${P-6}" x2="${X(ax)}" y2="${P+Ht+6}" stroke="var(--ink)" stroke-width="1.6"/>`;
+  for(let x=Math.ceil(x0/ls)*ls;x<=x1;x+=ls)if(x)s+=`<text x="${X(x)}" y="${Y(ay)+13}" font-size="10" text-anchor="middle" fill="var(--mute)">${x}</text>`;
+  for(let y=Math.ceil(y0/ls)*ls;y<=y1;y+=ls)if(y)s+=`<text x="${X(ax)-4}" y="${Y(y)+3.5}" font-size="10" text-anchor="end" fill="var(--mute)">${y}</text>`;
+  (o.f||[]).forEach((f,k)=>{let d='';for(let j=0;j<=240;j++){const x=x0-1+(x1-x0+2)*j/240,y=Math.max(y0-50,Math.min(y1+50,f(x)));d+=(j?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)}s+=`<path clip-path="url(#${id})" d="${d}" fill="none" stroke="${o.one?'var(--blue)':cols[k%2]}" stroke-width="2.5"/>`});
+  return s+'</svg>';
+}
+const L=(mm,b)=>x=>mm*x+b;
+const G10=(lines)=>gsvg({x:[-10,10],y:[-10,10],f:lines.map(([a,b])=>L(a,b))});
+/* number line: kind 'out' (two rays) or 'in' (segment) */
+function nline(kind,a,b,closed){
+  const X=v=>20+(v+5)*32,y=26;let s=`<svg class="nfig" viewBox="0 0 360 52"><line x1="6" y1="${y}" x2="354" y2="${y}" stroke="var(--ink)" stroke-width="1.5"/>`;
+  for(let v=-5;v<=5;v++)s+=`<line x1="${X(v)}" y1="${y-6}" x2="${X(v)}" y2="${y+6}" stroke="var(--ink)"/><text x="${X(v)}" y="${y+21}" font-size="11" text-anchor="middle" fill="var(--mute)">${v}</text>`;
+  const th='stroke="var(--blue)" stroke-width="5"';
+  if(kind==='out')s+=`<line x1="10" y1="${y}" x2="${X(a)}" y2="${y}" ${th}/><line x1="${X(b)}" y1="${y}" x2="350" y2="${y}" ${th}/><path d="M4 ${y}l10-7v14z M356 ${y}l-10-7v14z" fill="var(--blue)"/>`;
+  else s+=`<line x1="${X(a)}" y1="${y}" x2="${X(b)}" y2="${y}" ${th}/>`;
+  [a,b].forEach(v=>s+=`<circle cx="${X(v)}" cy="${y}" r="6" fill="${closed?'var(--blue)':'var(--card)'}" stroke="var(--blue)" stroke-width="2.5"/>`);
+  return s+'</svg>';
+}
+const tbl=`<table class="vt"><tr><th>x</th><th>y</th></tr>${[[0,5],[1,2],[2,-1],[3,-4],[4,-7]].map(([x,y])=>`<tr><td>${x}</td><td>${String(y).replace('-','−')}</td></tr>`).join('')}</table>`;
+const EB=['as x → −∞, y → ∞<br>as x → ∞, y → ∞','as x → −∞, y → ∞<br>as x → ∞, y → −∞','as x → −∞, y → −∞<br>as x → ∞, y → −∞','as x → −∞, y → −∞<br>as x → ∞, y → ∞'];
+const P1='Part 1 · Multiple choice',P2='Part 2 · Open response';
 const Q=[
-{sec:S1,p:'−6m − 8m',t:'mc',o:['−2m','−14m','14m','−14m²'],a:1,h:['Both terms have the same variable, m, so they are like terms and can be combined.','Combine the coefficients: −6 and −8. Subtracting 8 from a negative number makes it more negative.','−6 − 8 = ? Keep the m. The exponent does not change when you add like terms.'],s:['−6m and −8m are like terms.','−6 − 8 = −14','Answer: −14m']},
-{sec:S1,p:'p − 7 + 3 − 4p',t:'mc',o:['−5p − 4','3p − 4','−3p − 4','−3p − 10'],a:2,h:['Group the p-terms together and the plain numbers together.','p-terms: p and −4p. Remember p means 1p.','Numbers: −7 + 3. Then write the p-term first.'],s:['p − 4p = 1p − 4p = −3p','−7 + 3 = −4','Answer: −3p − 4']},
-{sec:S1,p:'7a − a',t:'mc',o:['7','6a','8a','6'],a:1,h:['The second term, a, has a hidden coefficient.','a is the same as 1a.','7a − 1a = ?'],s:['a = 1a','7 − 1 = 6','Answer: 6a']},
-{sec:S1,p:'−9b − 4b',t:'mc',o:['−13b','−5b','13b','5b'],a:0,h:['These are like terms, both with b.','Start at −9 and move 4 more in the negative direction.','−9 − 4 = ?'],s:['−9 − 4 = −13','Answer: −13b']},
-{sec:S2,p:'−48x² + 60 + 36x',t:'mc',o:['4(−12x² + 15 + 9x)','12x(−4x + 5 + 3)','12(4x² + 5 + 3x)','12(−4x² + 5 + 3x)'],a:3,h:['Find the greatest number that divides 48, 60 and 36.','Is there an x in every term? Look at 60. If not, x cannot be factored out.','The GCF is 12. Divide each term by 12 and keep each sign.'],s:['GCF of 48, 60, 36 is 12 (60 has no x, so no x in the GCF).','−48x² ÷ 12 = −4x², 60 ÷ 12 = 5, 36x ÷ 12 = 3x','Answer: 12(−4x² + 5 + 3x)']},
-{sec:S2,p:'−15w⁵ − 10w³ + 25w',t:'mc',o:['5(−3w⁵ − 2w³ + 5w)','5w(−3w⁴ − 2w² + 5)','5w(−3w⁵ − 2w³ + 5)','w(−15w⁴ − 10w² + 25)'],a:1,h:['Find the greatest number that divides 15, 10 and 25.','Every term has a w. The smallest power of w is w¹, so w is part of the GCF.','The GCF is 5w. When you divide powers, subtract exponents: w⁵ ÷ w = w⁴.'],s:['GCF = 5w','−15w⁵ ÷ 5w = −3w⁴, −10w³ ÷ 5w = −2w², 25w ÷ 5w = 5','Answer: 5w(−3w⁴ − 2w² + 5)']},
-{sec:S3,p:`<span class="sys"><span>y = ${fr(3,2)}x + 2</span><span>y = −${fr(1,2)}x − 2</span></span>`,t:'sys',g:1,a:{k:'one',x:-2,y:-1},h:['Graph each line: start at the y-intercept (the number at the end), then use the slope as rise over run.','Line 1: start at (0, 2), go up 3 and right 2. Line 2: start at (0, −2), go down 1 and right 2 (or up 1 and left 2).','The solution is the point where the two lines cross. Check it in both equations.'],s:['Line 1 passes through (0, 2) and (−2, −1).','Line 2 passes through (0, −2) and (−2, −1).','They cross at (−2, −1). Check: (3/2)(−2) + 2 = −1 ✓ and −(1/2)(−2) − 2 = −1 ✓']},
-{sec:S3,p:`<span class="sys"><span>y = ${fr(2,3)}x + 2</span><span>y = ${fr(2,3)}x − 3</span></span>`,t:'sys',g:1,a:{k:'none'},h:['Graph each line from its y-intercept using slope rise 2, run 3.','Compare the two slopes. What do you notice?','Lines with the same slope and different y-intercepts are parallel. Do parallel lines ever cross?'],s:['Both lines have slope 2/3.','Their y-intercepts are different (2 and −3), so the lines are parallel.','Parallel lines never meet: no solution.']},
-{sec:S4,p:`<span class="sys"><span>−10x + 5y = −35</span><span>−2x + y = −7</span></span>`,t:'sys',a:{k:'inf'},h:['Solve the second equation for y. It is the easiest one to isolate.','y = 2x − 7. Substitute this into the first equation in place of y.','Simplify. If the x terms cancel and you get a true statement like −35 = −35, what does that mean?'],s:['From equation 2: y = 2x − 7','−10x + 5(2x − 7) = −35 → −10x + 10x − 35 = −35 → −35 = −35','A true statement with no variable means the equations are the same line: infinitely many solutions.']},
-{sec:S4,p:`<span class="sys"><span>x − 2y = −4</span><span>3x − y = 3</span></span>`,t:'sys',a:{k:'one',x:2,y:3},h:['Solve one equation for one variable. The second equation is easy to solve for y.','3x − y = 3 → y = 3x − 3. Substitute into x − 2y = −4.','x − 2(3x − 3) = −4 → x − 6x + 6 = −4. Solve for x, then find y.'],s:['y = 3x − 3','x − 2(3x − 3) = −4 → −5x + 6 = −4 → −5x = −10 → x = 2','y = 3(2) − 3 = 3. Answer: (2, 3)']},
-{sec:S5,p:'Maya and Leo are selling candles for a school fundraiser. Customers can buy scented candles and unscented candles. Maya sold 8 scented candles and 5 unscented candles for a total of $136. Leo sold 10 scented candles and 10 unscented candles for a total of $200. Find the cost of one scented candle and one unscented candle.',w:1,t:'two',L:['Scented candle','Unscented candle'],a:[12,8],h:['Let s = cost of one scented candle and u = cost of one unscented candle.','Maya: 8s + 5u = 136. Leo: 10s + 10u = 200.','Divide Leo\'s equation by 10: s + u = 20, so u = 20 − s. Substitute into Maya\'s equation.'],s:['8s + 5u = 136 and 10s + 10u = 200 → s + u = 20 → u = 20 − s','8s + 5(20 − s) = 136 → 3s + 100 = 136 → s = 12','u = 20 − 12 = 8. Scented: $12, unscented: $8']},
-{sec:S5,p:'Ana and Raj each improved their yards by planting tulips and rose bushes. They bought their supplies from the same store. Ana spent $192 on 6 tulip bulbs and 10 rose bushes. Raj spent $88 on 4 tulip bulbs and 4 rose bushes. Find the cost of one tulip bulb and the cost of one rose bush.',w:1,t:'two',L:['Tulip bulb','Rose bush'],a:[7,15],h:['Let t = cost of one tulip bulb and r = cost of one rose bush.','Ana: 6t + 10r = 192. Raj: 4t + 4r = 88.','Divide Raj\'s equation by 4: t + r = 22, so t = 22 − r. Substitute into Ana\'s equation.'],s:['6t + 10r = 192 and 4t + 4r = 88 → t + r = 22 → t = 22 − r','6(22 − r) + 10r = 192 → 132 + 4r = 192 → r = 15','t = 22 − 15 = 7. Tulip: $7, rose bush: $15']}
+{num:1,sec:'Simplifying expressions',i:'Simplify the expression.',p:'5 + 4(x − 3)',t:'mc',o:['9x − 27','4x − 7','4x − 12','4x + 17'],a:1,h:['Use the order of operations: multiply before you add. Do not add 5 + 4 first.','Distribute the 4: 4·x and 4·(−3).','4x − 12 + 5. Now combine the constant terms.'],s:['Distribute: 4(x − 3) = 4x − 12','5 + 4x − 12 = 4x − 7']},
+{num:2,sec:'Solving equations',i:'Solve the equation.',p:'3x − 8 = 31',t:'mc',o:['x = 39','x = 13','x = 23','x = 117'],a:1,h:['Undo the subtraction first: add 8 to both sides.','3x = 39','Divide both sides by 3.'],s:['3x − 8 + 8 = 31 + 8 → 3x = 39','x = 39 ÷ 3 = 13']},
+{num:3,sec:'Literal equations',i:'Solve the literal equation for y.',p:'2x + 5y = 10',t:'mc',o:['y = −2x + 10',`y = ${fr(5,2)}x + 2`,`y = −${fr(2,5)}x + 2`,'y = 10x + 5'],a:2,h:['Get the y-term alone: subtract 2x from both sides.','5y = −2x + 10','Divide every term by 5.'],s:['5y = −2x + 10','y = −(2/5)x + 2']},
+{num:4,sec:'Literal equations',i:'Solve the equation for r.',p:'I = Prt',t:'mc',o:[`r = ${fr('Pt','I')}`,`r = ${fr('I','Pt')}`,'r = IPt',`r = ${fr('It','P')}`],a:1,h:['r is being multiplied by P and by t.','To undo multiplication, divide both sides by P·t.','I ÷ (Pt) = r'],s:['I = Prt','Divide both sides by Pt: r = I/(Pt)']},
+{num:5,sec:'Inequalities',i:'Solve the inequality.',p:'−4x + 3 > 19',t:'mc',o:['x < −4','x > −4','x < 4','x > 4'],a:0,h:['Subtract 3 from both sides first.','−4x > 16. Now divide both sides by −4.','When you multiply or divide by a negative number, flip the inequality sign.'],s:['−4x + 3 > 19 → −4x > 16','Divide by −4 and flip the sign: x < −4']},
+{num:6,sec:'Compound inequalities',i:'Solve the inequality.',p:'5 < 3x − 4 < 20',t:'mc',o:['9 < x < 24','3 < x < 8','0.33 < x < 5.33','1.67 < x < 6.67'],a:1,h:['Do the same thing to all three parts.','Add 4 to all three parts: 9 < 3x < 24.','Divide all three parts by 3.'],s:['5 + 4 < 3x < 20 + 4 → 9 < 3x < 24','3 < x < 8']},
+{num:7,sec:'Graphing inequalities',i:'Match the graph to its inequality.',p:nline('out',-2,3,false),t:'mc',o:['x ≤ −2 or x ≥ 3','x < −2 or x > 3','−2 < x < 3','None of the above'],a:1,h:['Open circles mean the endpoint is NOT included: use < or >.','The shading goes outward in two directions, so this is an "or" inequality.','Read each piece: the left ray starts at −2, the right ray starts at 3.'],s:['Open circles → < and >','Shading goes outward → "or"','x < −2 or x > 3']},
+{num:8,sec:'Graphing inequalities',i:'Match the graph to its inequality.',p:nline('in',-4,1,true),t:'mc',o:['−4 < x < 1','x ≤ −4 or x ≥ 1','−4 ≤ x ≤ 1','None of the above'],a:2,h:['Closed (filled) circles mean the endpoint IS included: use ≤ or ≥.','The shading is between the two points, so x is between them.','Write it as: left number ≤ x ≤ right number.'],s:['Closed circles → ≤','Shaded between −4 and 1','−4 ≤ x ≤ 1']},
+{num:9,sec:'Solutions of linear equations',i:'Find the missing value so the point (2, ?) is a solution.',p:'4x − 3y = 2',t:'mc',o:['y = −2','y = 6',`y = 2`,`y = ${fr(10,3)}`],a:2,h:['The point (2, ?) tells you x = 2.','Substitute x = 2: 4(2) − 3y = 2.','8 − 3y = 2 → −3y = −6. Divide by −3.'],s:['4(2) − 3y = 2 → 8 − 3y = 2','−3y = −6 → y = 2']},
+{num:10,sec:'Graphing lines',i:'Which graph shows this line in point-slope form?',p:`y + 2 = ${fr(2,3)}(x − 1)`,t:'mc',go:1,o:[G10([[-2/3,-4/3]]),G10([[2/3,8/3]]),G10([[2/3,-8/3]]),G10([[-2/3,4/3]])],a:2,h:['Point-slope form is y − y₁ = m(x − x₁). Find the point and the slope.','y + 2 means y − (−2), and x − 1 means x₁ = 1. The point is (1, −2).','The slope 2/3 is positive, so the line rises from left to right. Find (1, −2) on each graph.'],s:['Point: (1, −2). Slope: 2/3 (up 2, right 3).','The correct graph rises and passes through (1, −2) and (4, 0).']},
+{num:11,sec:'Graphing lines',i:'Which graph shows this line in standard form?',p:'2x + 5y = 20',t:'mc',go:1,o:[G10([[0.4,-4]]),G10([[0.4,4]]),G10([[-0.4,-4]]),G10([[-0.4,4]])],a:3,h:['Find the intercepts. For the x-intercept, let y = 0.','2x = 20 → x = 10. For the y-intercept, let x = 0.','5y = 20 → y = 4. Look for the line through (10, 0) and (0, 4).'],s:['x-intercept: (10, 0)','y-intercept: (0, 4)','The line falls from (0, 4) to (10, 0).']},
+{num:12,sec:'Writing linear equations',i:'Write the slope-intercept form from the table.',p:tbl,t:'mc',o:['y = 5x − 3','y = −3x + 5','y = 3x − 7','y = −7x + 0'],a:1,h:['The y-intercept is the y-value when x = 0.','Find how much y changes each time x goes up by 1. That is the slope.','y goes 5, 2, −1, … so it changes by −3 each time.'],s:['When x = 0, y = 5, so b = 5','y goes down by 3 each step: m = −3','y = −3x + 5']},
+{num:13,sec:'Writing linear equations',i:'Write the equation in point-slope form.',p:`Slope ${fr(2,5)}, point (4, −6)`,t:'mc',o:[`y − 4 = ${fr(2,5)}(x + 6)`,`y + 6 = ${fr(2,5)}(x − 4)`,`y − 6 = −${fr(2,5)}(x + 4)`,`y + 4 = −${fr(2,5)}(x − 6)`],a:1,h:['Point-slope form: y − y₁ = m(x − x₁).','Here x₁ = 4 and y₁ = −6.','y − (−6) becomes y + 6.'],s:['y − (−6) = (2/5)(x − 4)','y + 6 = (2/5)(x − 4)']},
+{num:14,sec:'Slope',i:'Calculate the slope between the two points.',p:'(2, 9) and (6, 1)',t:'mc',o:['m = 2','m = −2',`m = ${fr(1,2)}`,`m = −${fr(1,2)}`],a:1,h:['Slope = (y₂ − y₁) ÷ (x₂ − x₁).','(1 − 9) ÷ (6 − 2)','−8 ÷ 4 = ?'],s:['m = (1 − 9)/(6 − 2) = −8/4','m = −2']},
+{num:15,sec:'Linear models',w:1,i:'',p:'At the Lyric Theater, tickets cost $25 each for adults and $15 each for students. At a recent show, the theater made $9,500. Let x = adult tickets and y = student tickets. Write the equation in standard form to represent this scenario.',t:'mc',o:['95x + 25y = 15',`y = ${fr(15,25)}x + 9500`,'25x + 15y = 9500','y − 15 = 9500(x − 25)'],a:2,h:['Standard form is Ax + By = C.','Each adult ticket brings in $25, so adults earn 25x. Students earn 15y.','The two amounts add up to the total, 9500.'],s:['Adults: 25x. Students: 15y.','25x + 15y = 9500']},
+{num:16,sec:'Linear models',w:1,i:'',p:'At the Lyric Theater, tickets cost $25 each for adults and $15 each for students. At a recent show, the theater made $9,500. If the theater sold 200 adult tickets, how many student tickets were sold?',t:'mc',o:['200 student tickets','300 student tickets','4,500 student tickets','620 student tickets'],a:1,h:['Use the equation 25x + 15y = 9500 and substitute x = 200.','25(200) = 5000, so 5000 + 15y = 9500.','15y = 4500. Divide by 15.'],s:['25(200) + 15y = 9500 → 5000 + 15y = 9500','15y = 4500 → y = 300 student tickets']},
+{num:17,sec:'Systems by graphing',i:'Match the correct graph to the system.',p:'<span class="sys"><span>y = −3x + 2</span><span>y = x − 2</span></span>',t:'mc',go:1,o:[G10([[-3,-2],[1,2]]),G10([[3,2],[-1,-2]]),G10([[-1/3,2],[1,-2]]),G10([[-3,2],[1,-2]])],a:3,h:['Look at the y-intercepts first: one line crosses the y-axis at 2, the other at −2.','y = −3x + 2 falls steeply. y = x − 2 rises gently.','The two lines should cross at (1, −1).'],s:['y = −3x + 2 starts at (0, 2) and falls 3 for every 1 right','y = x − 2 starts at (0, −2) and rises 1 for every 1 right','They meet at (1, −1).']},
+{num:18,sec:'Systems by graphing',i:'Match the correct graph to the system.',p:`<span class="sys"><span>y = ${fr(3,2)}x − 2</span><span>3x − 2y = −4</span></span>`,t:'mc',go:1,o:[G10([[1.5,0],[-1.5,0]]),G10([[1.5,-2],[1.5,2]]),G10([[-1.5,-2],[-1.5,2]]),G10([[1.5,2]])],a:1,h:['Rewrite the second equation in slope-intercept form.','3x − 2y = −4 → −2y = −3x − 4 → y = (3/2)x + 2','Compare the slopes and the y-intercepts of the two lines.'],s:['Line 1: y = (3/2)x − 2','Line 2: y = (3/2)x + 2','Same slope, different intercepts → two parallel lines that rise.']},
+{num:19,sec:'Systems by graphing',i:'What is the solution to the system in the graph?',p:'',fig:gsvg({x:[-5,5],y:[-5,5],lab:1,f:[L(2,5),L(-1,-1)]}),t:'mc',o:['(−2, 1)','(1, −2)','(2, 1)','(−2, −1)'],a:0,h:['The solution to a system is the point where the two lines cross.','Find the crossing point. Read its x-value first, then its y-value.','Left of the y-axis means x is negative.'],s:['The lines cross at x = −2, y = 1','Solution: (−2, 1)']},
+{num:20,sec:'Solving systems',i:'Solve the system of equations.',p:'<span class="sys"><span>−x + 3y = 13</span><span>y = 2x + 1</span></span>',t:'mc',o:['(5, 2)','(2, 5)','(−2, −3)','(2, −5)'],a:1,h:['The second equation already tells you what y equals.','Substitute 2x + 1 for y: −x + 3(2x + 1) = 13.','−x + 6x + 3 = 13 → 5x = 10. Then find y.'],s:['−x + 3(2x + 1) = 13 → 5x + 3 = 13 → x = 2','y = 2(2) + 1 = 5','Solution: (2, 5)']},
+{num:21,sec:'Solving systems',i:'Solve the system of equations.',p:'<span class="sys"><span>3x − 2y = 8</span><span>−3x + 5y = −11</span></span>',t:'mc',o:['(−1, 2)','(2, −1)','No solution','Infinite solutions'],a:1,h:['The x-terms are opposites (3x and −3x). Add the two equations.','3y = −3, so y = −1.','Substitute y = −1 into 3x − 2y = 8.'],s:['Add: 3y = −3 → y = −1','3x − 2(−1) = 8 → 3x + 2 = 8 → x = 2','Solution: (2, −1)']},
+{num:22,sec:'Solving systems',i:'Solve the system of equations.',p:'<span class="sys"><span>−4x + 4y = 8</span><span>12x − 12y = −24</span></span>',t:'mc',o:['(2, 1)','(1, 2)','No solution','Infinite solutions'],a:3,h:['Try multiplying the first equation by −3.','−3(−4x + 4y) = −3(8) gives 12x − 12y = −24.','That is exactly the second equation. What does it mean when both equations are the same line?'],s:['−3 × the first equation gives 12x − 12y = −24, the same as the second','Same line → every point on it is a solution','Infinite solutions']},
+{num:23,sec:'Transformations of parabolas',i:'Describe the transformations of',p:'y = 3(x + 2)² − 5',t:'mc',o:['Right 2, Down 5, Shrunk (wider) by a factor of 3','Right 2, Down 5, Stretched (narrower) by a factor of 3','Left 2, Down 5, Shrunk (wider) by a factor of 3','Left 2, Down 5, Stretched (narrower) by a factor of 3'],a:3,sm:1,h:['Vertex form is y = a(x − h)² + k. (x + 2) means h = −2.','h = −2 moves the graph left 2. k = −5 moves it down 5.','a = 3 is greater than 1, so the graph is stretched (narrower).'],s:['x + 2 → left 2','− 5 → down 5','a = 3 > 1 → stretched (narrower) by a factor of 3']},
+{num:24,sec:'Graphs of parabolas',i:'Which equation matches the graph?',p:'',fig:gsvg({x:[0,8],y:[0,10],lab:2,one:1,f:[x=>2*(x-3)**2+2]}),t:'mc',o:['y = 2(x − 3)(x + 2)','y = (x − 3)² + 2','y = 2(x − 3)² + 2','y = 2x² + 3x + 2'],a:2,h:['Find the vertex, the lowest point of the graph.','The vertex is (3, 2), so the equation looks like y = a(x − 3)² + 2.','From the vertex, go 1 right. How far up does the graph go? That is a.'],s:['Vertex (3, 2)','1 right of the vertex the graph is up 2, so a = 2','y = 2(x − 3)² + 2']},
+{num:25,sec:'Graphs of parabolas',i:'Which equation matches the graph?',p:'',fig:gsvg({x:[-4,8],y:[-8,10],lab:2,one:1,f:[x=>-(x+1)*(x-5)]}),t:'mc',o:['y = (x − 2)² + 9','y = −(x − 1)(x + 5)','y = −(x + 1)(x − 5)','y = −x² + 2x + 5'],a:2,h:['Find where the graph crosses the x-axis. Those are the zeros.','The zeros are x = −1 and x = 5, so the factors are (x + 1) and (x − 5).','The parabola opens down, so a is negative.'],s:['Zeros −1 and 5 → (x + 1)(x − 5)','Opens down → a = −1','y = −(x + 1)(x − 5)']},
+{num:26,sec:'Standard form',i:'Convert to standard form.',p:'y = (x + 5)(x − 2)',t:'mc',o:['x² − 3x − 10','x² + 3x − 10','x² − 10','x² + 7x − 10'],a:1,h:['Use FOIL: First, Outer, Inner, Last.','x·x = x², x·(−2) = −2x, 5·x = 5x, 5·(−2) = −10.','Combine the middle terms: −2x + 5x.'],s:['x² − 2x + 5x − 10','y = x² + 3x − 10']},
+{num:27,sec:'End behavior',i:'Determine the end behavior.',p:'y = 3(x − 1)(x + 6)',t:'mc',o:EB,a:0,sm:1,h:['End behavior depends on the sign of a, the number in front.','a = 3 is positive, so the parabola opens up.','When a parabola opens up, both ends go up toward ∞.'],s:['a = 3 > 0 → opens up','As x → −∞, y → ∞ and as x → ∞, y → ∞']},
+{num:29,sec:P2+' · Features of a parabola',i:'Use the graph to answer each part.',p:'',fig:gsvg({x:[-8,8],y:[-8,8],lab:2,one:1,f:[x=>-2*(x+2)**2+3]}),t:'parts',parts:[
+  {l:'Vertex',f:['(',{n:-2},',',{n:3},')']},
+  {l:'Min or max',f:[{c:['Minimum','Maximum'],a:1}]},
+  {l:'Concave',f:[{c:['Up','Down'],a:1}]},
+  {l:'Vertex form',f:[{c:['y = 2(x + 2)² + 3','y = −2(x − 2)² + 3','y = −2(x + 2)² + 3','y = −(x + 2)² + 3'],a:2}]},
+  {l:'Axis of symmetry',f:['x =',{n:-2}]},
+  {l:'Increasing',f:[{c:['x < −2','x > −2'],a:0}]},
+  {l:'Decreasing',f:[{c:['x < −2','x > −2'],a:1}]}],
+ h:['The vertex is the turning point, the top of this graph.','The graph opens down, so the vertex is a maximum and the graph is concave down.','From the vertex go 1 right: the graph drops 2, so a = −2. The axis of symmetry is the vertical line through the vertex. Read the graph left to right: it goes up until the vertex, then down.'],s:['Vertex (−2, 3), maximum, concave down','a = −2 → y = −2(x + 2)² + 3','Axis of symmetry x = −2. Increasing for x < −2, decreasing for x > −2']},
+{num:30,sec:P2+' · Graph a parabola',i:'Graph the parabola and answer the questions.',p:'y = −x² + 4x + 2',g:8,t:'parts',parts:[
+  {l:'Vertex',f:['(',{n:2},',',{n:6},')']},
+  {l:'a-value',f:[{n:-1}]}],
+ note:'Use the grid to graph it. The graph is not scored, so compare it with the solution after you check.',
+ h:['The x-coordinate of the vertex is x = −b ÷ (2a). Here a = −1 and b = 4.','x = −4 ÷ (2 · −1) = 2. Substitute x = 2 into the equation to find y.','y = −(2)² + 4(2) + 2. The a-value is the number in front of x².'],s:['x = −b/(2a) = −4/(−2) = 2','y = −4 + 8 + 2 = 6 → vertex (2, 6)','a = −1, so it opens down. Plot (2, 6), (1, 5), (3, 5), (0, 2) and (4, 2).']},
+{num:31,sec:P2+' · Write a parabola',w:1,i:'',p:`Write the equation of a parabola in vertex form that has a vertex that is a maximum at (2, −5) and is wider by a factor of ${fr(1,3)}.`,t:'parts',parts:[
+  {l:'Equation',f:['y =',{n:-1/3,d:'−1/3'},'(x −',{n:2},')² +',{n:-5}]}],
+ note:'Type negative numbers with a minus sign. Fractions like 3/4 are fine.',
+ h:['Vertex form: y = a(x − h)² + k. The vertex is (h, k).','A maximum means the parabola opens down, so a is negative.','Wider by a factor of 1/3 means the size of a is 1/3.'],s:['Vertex (2, −5) → h = 2, k = −5','Maximum → a is negative. Wider by 1/3 → a = −1/3','y = −(1/3)(x − 2)² − 5']},
+{num:32,sec:P2+' · Break-even',w:1,i:'',p:'Jordan starts a car detailing business and invests $480 in equipment and supplies. Jordan charges $25 for each detailing service, and the supplies for each service cost $5. Let x = the number of services.',t:'parts',parts:[
+  {l:'Cost equation',f:['C =',{n:480},'+',{n:5},'x']},
+  {l:'Revenue equation',f:['R =',{n:25},'x']},
+  {l:'Services to break even',f:[{n:24}]}],
+ h:['Cost = the one-time startup money + (cost per service)·x.','Revenue = (price per service)·x.','Break even when cost equals revenue: 480 + 5x = 25x.'],s:['C = 480 + 5x','R = 25x','480 + 5x = 25x → 480 = 20x → x = 24 services']},
+{num:33,sec:P2+' · System word problem',w:1,i:'',p:'Marcus is shopping for new school clothes. He is buying hoodies and jeans. He spent $330 total and bought 10 items total. Each hoodie cost $25 and each pair of jeans cost $45. Let h and j be the variables.',t:'parts',parts:[
+  {l:'h stands for',f:[{c:['the number of hoodies','the cost of one hoodie'],a:0}]},
+  {l:'Items equation',f:['h + j =',{n:10}]},
+  {l:'Money equation',f:[{n:25},'h +',{n:45},'j =',{n:330}]},
+  {l:'Solve algebraically',f:[{n:6},'hoodies and',{n:4},'pairs of jeans']}],
+ h:['Variables stand for the amounts you do not know: how many of each item.','One equation counts items (h + j = total items). The other counts money.','Solve h + j = 10 for h, then substitute into 25h + 45j = 330.'],s:['h = number of hoodies, j = number of pairs of jeans','h + j = 10 and 25h + 45j = 330','h = 10 − j → 25(10 − j) + 45j = 330 → 250 + 20j = 330 → j = 4, h = 6']}
 ];
-const N=Q.length,KEY='midterm-rev1-v1';
-let st={cur:0,r:Q.map(()=>({done:false,ok:false,v:null,hint:0})),pts:Q.map(()=>[]),wb:Q.map(()=>[]),code:null};
+Q.forEach(q=>{if(q.num<28)q.sec=P1+' · '+q.sec});
+const N=Q.length,KEY='midterm-2026-v2';
+const fresh=()=>({cur:0,r:Q.map(()=>({done:false,ok:false,v:null,hint:0})),pts:Q.map(()=>[]),wb:Q.map(()=>[]),code:null});
+let st=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.r&&s.r.length===N)st=Object.assign(st,s);}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function dots(){
-  $('dots').innerHTML=Q.map((q,i)=>{const r=st.r[i];return `<button class="dot ${r.done?(r.ok?'ok':'no'):''} ${st.cur===i?'cur':''}" data-i="${i}" aria-label="Question ${i+1}">${i+1}</button>`}).join('')+`<button class="dot fin ${st.cur===N?'cur':''}" data-i="${N}">Finish</button>`;
+  $('dots').innerHTML=Q.map((q,i)=>{const r=st.r[i];return `<button class="dot ${r.done?(r.ok?'ok':'no'):''} ${st.cur===i?'cur':''}" data-i="${i}" aria-label="Question ${q.num}">${q.num}</button>`}).join('')+`<button class="dot fin ${st.cur===N?'cur':''}" data-i="${N}">Finish</button>`;
+  const c=$('dots').querySelector('.cur');if(c)c.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 $('dots').onclick=e=>{const b=e.target.closest('.dot');if(b)go(+b.dataset.i)};
 function go(i){st.cur=Math.max(0,Math.min(N,i));save();render();window.scrollTo({top:0});if(!$('wb').hidden)wbOpen()}
 $('prev').onclick=()=>go(st.cur-1);$('next').onclick=()=>go(st.cur+1);
 
+/* parts helpers */
+function eachItem(q,fn){let k=0;q.parts.forEach(row=>row.f.forEach(it=>{if(typeof it!=='string')fn(it,k++)}))}
+const num=s=>{s=String(s??'').replace(/[$\s,]/g,'').replace(/−/g,'-');if(s==='')return null;const f=s.match(/^(-?)\(?(-?\d*\.?\d+)\/(\d*\.?\d+)\)?$/);if(f){const v=(+f[2])/(+f[3]);return f[1]?-v:v}return isNaN(+s)?null:+s};
+const itemOk=(it,v)=>it.c?v===it.a:(num(v)!=null&&Math.abs(num(v)-it.n)<=0.005);
+const fmtN=it=>it.d||String(it.n).replace('-','−');
+
 function render(){
   dots();
   $('prev').disabled=st.cur===0;$('next').disabled=st.cur===N;
-  $('pos').textContent=st.cur<N?`Question ${st.cur+1} of ${N}`:'Finish';
+  $('pos').textContent=st.cur<N?`${st.cur+1} of ${N}`:'Finish';
   if(st.cur===N)return finish();
   const i=st.cur,q=Q[i],r=st.r[i],v=r.v||{};
   let ans='';
   if(q.t==='mc'){
-    ans=`<div class="opts">${q.o.map((o,j)=>{let c='';if(r.done){if(j===q.a)c='right';else if(j===v.c)c='wrong'}else if(j===v.c)c='sel';return `<button class="opt ${c}" data-j="${j}" ${r.done?'disabled':''}><b>${'ABCD'[j]}</b>${o}</button>`}).join('')}</div>`;
-  }else if(q.t==='sys'){
-    const k=v.k||'';
-    ans=`<div class="kinds">${[['one','One solution'],['none','No solution'],['inf','Infinitely many solutions']].map(([id,l])=>`<button class="kind ${k===id?'sel':''}" data-k="${id}" ${r.done?'disabled':''}>${l}</button>`).join('')}</div>
-    <div class="fields" id="xy" ${k==='one'?'':'hidden'}><span class="pre">(</span><input class="xy" id="ix" aria-label="x" placeholder="x" inputmode="decimal" value="${esc(v.x??'')}" ${r.done?'disabled':''}><span class="pre">,</span><input class="xy" id="iy" aria-label="y" placeholder="y" inputmode="decimal" value="${esc(v.y??'')}" ${r.done?'disabled':''}><span class="pre">)</span></div>`;
+    ans=`<div class="opts ${q.go?'gopts':''} ${q.sm?'one':''}">${q.o.map((o,j)=>{let c='';if(r.done){if(j===q.a)c='right';else if(j===v.c)c='wrong'}else if(j===v.c)c='sel';return `<button class="opt ${q.go?'gopt':''} ${c}" data-j="${j}" ${r.done?'disabled':''}><b>${'ABCD'[j]}</b><span>${o}</span></button>`}).join('')}</div>`;
   }else{
-    ans=`<div class="fields">${q.L.map((l,j)=>`<label>${l}<span style="display:flex;align-items:center;gap:6px"><span class="pre">$</span><input id="i${j}" inputmode="decimal" value="${esc((v.n||[])[j]??'')}" ${r.done?'disabled':''}></span></label>`).join('')}</div>`;
+    const pv=v.p||{};let k=0;
+    ans=`<div class="parts">${q.parts.map(row=>`<div class="prow"><span class="plab">${row.l}</span><span class="pf">${row.f.map(it=>{
+      if(typeof it==='string')return `<span class="pre">${it}</span>`;
+      const kk=k++,mark=r.done?(itemOk(it,pv[kk])?'right':'wrong'):'';
+      if(it.c)return `<span class="chs">${it.c.map((c,j)=>{let cl='';if(r.done){if(j===it.a)cl='right';else if(j===pv[kk])cl='wrong'}else if(j===pv[kk])cl='sel';return `<button class="kind ${cl}" data-k="${kk}" data-j="${j}" ${r.done?'disabled':''}>${c}</button>`}).join('')}</span>`;
+      return `<input class="pin ${mark}" data-k="${kk}" inputmode="text" aria-label="${row.l}" value="${esc(pv[kk]??'')}" ${r.done?'disabled':''}>`;
+    }).join('')}</span></div>`).join('')}</div>${q.note?`<p class="note">${q.note}</p>`:''}`;
   }
   const hints=r.hint?`<div class="hints"><strong>Help</strong><ol>${q.h.slice(0,r.hint).map(h=>`<li>${h}</li>`).join('')}</ol></div>`:'';
   const fb=r.done?`<div class="fb ${r.ok?'ok':'no'}"><h3>${r.ok?'Correct!':'Not quite.'}</h3>${r.ok?'':`<div>Correct answer: <strong>${answerText(q)}</strong></div>`}<ol class="steps">${q.s.map(x=>`<li>${x}</li>`).join('')}</ol></div>`:'';
   const helpBtn=r.hint<q.h.length?`<button class="btn help" id="help">${r.hint?'More help':'Help'}</button>`:'';
-  const main=`<p class="qn">Question ${i+1}</p><p class="sec">${q.sec}</p><div class="prompt ${q.w?'word':''}">${q.p}</div>${ans}
-  <div class="acts">${r.done?'':`<button class="btn" id="check">Check answer</button>`}${r.done?'':helpBtn}<button class="btn ghost" id="openWb">Open whiteboard</button></div>${hints}${fb}`;
-  $('slide').innerHTML=`<div class="card">${q.g?`<div class="split"><div>${main}</div><div><div class="graph" id="graph"></div><div class="gbar">Tap the grid to plot points. Every 2 points make a line. <button class="small" id="gUndo">Undo point</button><button class="small" id="gClear">Clear graph</button></div></div></div>`:main}</div>`;
+  const head=`<p class="qn">Question ${q.num}</p><p class="sec">${q.sec}</p>${q.i?`<p class="ins">${q.i}</p>`:''}${q.p?`<div class="prompt ${q.w?'word':''}">${q.p}</div>`:''}`;
+  const rest=`${ans}<div class="acts">${r.done?'':`<button class="btn" id="check">Check answer</button>`}${r.done?'':helpBtn}<button class="btn ghost" id="openWb">Open whiteboard</button></div>${hints}${fb}`;
+  const fig=q.g?`<div><div class="graph" id="graph"></div><div class="gbar">Tap the grid to plot points. Points join from left to right. <button class="small" id="gUndo">Undo point</button><button class="small" id="gClear">Clear graph</button></div></div>`:q.fig?`<div class="graph">${q.fig}</div>`:'';
+  $('slide').innerHTML=`<div class="card">${fig?`<div class="split3"><div class="sh">${head}</div><div class="sf">${fig}</div><div class="sr">${rest}</div></div>`:head+rest}</div>`;
   wire(i);
   if(q.g)drawGraph(i);
 }
 function answerText(q){
-  if(q.t==='mc')return q.o[q.a];
-  if(q.t==='sys')return q.a.k==='one'?`(${q.a.x}, ${q.a.y})`:q.a.k==='none'?'No solution':'Infinitely many solutions';
-  return q.L.map((l,j)=>`${l}: $${q.a[j]}`).join(', ');
+  if(q.t==='mc')return q.go?`Graph ${'ABCD'[q.a]}`:q.o[q.a].replace(/<br>/g,'; ');
+  return q.parts.map(row=>row.l+': '+row.f.map(it=>typeof it==='string'?it:it.c?it.c[it.a]:fmtN(it)).join(' ')).join(' · ');
 }
-const num=s=>{s=String(s??'').replace(/[$\s,]/g,'').replace(/−/g,'-');if(s===''||isNaN(+s))return null;return +s};
 function wire(i){
-  const q=Q[i],r=st.r[i];r.v=r.v||{};
+  const q=Q[i],r=st.r[i];r.v=r.v||{};if(q.t==='parts')r.v.p=r.v.p||{};
   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{r.v.c=+b.dataset.j;save();render()});
-  document.querySelectorAll('.kind').forEach(b=>b.onclick=()=>{collect(i);r.v.k=b.dataset.k;save();render()});
-  document.querySelectorAll('.fields input').forEach(inp=>inp.oninput=()=>{collect(i);save()});
-  if($('help'))$('help').onclick=()=>{r.hint++;collect(i);save();render()};
+  document.querySelectorAll('.chs .kind').forEach(b=>b.onclick=()=>{r.v.p[b.dataset.k]=+b.dataset.j;save();render()});
+  document.querySelectorAll('.pin').forEach(inp=>inp.oninput=()=>{r.v.p[inp.dataset.k]=inp.value;save()});
+  if($('help'))$('help').onclick=()=>{r.hint++;save();render()};
   $('openWb').onclick=()=>toggleWb(true);
   if($('check'))$('check').onclick=()=>{
-    collect(i);const v=r.v;let ok=false,missing=false;
+    const v=r.v;let ok=true,missing=false;
     if(q.t==='mc'){if(v.c==null)missing=true;else ok=v.c===q.a}
-    else if(q.t==='sys'){if(!v.k)missing=true;else if(v.k==='one'){const x=num(v.x),y=num(v.y);if(x==null||y==null)missing=true;else ok=q.a.k==='one'&&Math.abs(x-q.a.x)<1e-9&&Math.abs(y-q.a.y)<1e-9}else ok=v.k===q.a.k}
-    else{const n=(v.n||[]).map(num);if(n.length<2||n.some(x=>x==null))missing=true;else ok=n.every((x,j)=>Math.abs(x-q.a[j])<1e-9)}
-    if(missing){flash('Choose or type an answer first.');return}
+    else eachItem(q,(it,k)=>{const x=v.p[k];if(x==null||x==='')missing=true;else if(!itemOk(it,x))ok=false});
+    if(missing){flash(q.t==='mc'?'Choose an answer first.':'Fill in every part first.');return}
     r.done=true;r.ok=ok;st.code=null;save();render();
   };
   if(q.g){$('gUndo').onclick=()=>{st.pts[i].pop();save();drawGraph(i)};$('gClear').onclick=()=>{st.pts[i]=[];save();drawGraph(i)}}
 }
-function collect(i){
-  const q=Q[i],v=st.r[i].v;if(st.r[i].done)return;
-  if(q.t==='sys'&&$('ix')){v.x=$('ix').value;v.y=$('iy').value}
-  if(q.t==='two')v.n=q.L.map((_,j)=>$('i'+j).value);
-}
 function flash(msg){let f=document.querySelector('.acts .warn');if(!f){f=document.createElement('span');f.className='warn';f.style.alignSelf='center';document.querySelector('.acts').appendChild(f)}f.textContent=msg}
 
-/* coordinate grid */
+/* interactive grid: points joined left to right */
 function drawGraph(i){
-  const g=$('graph'),R=6,U=30,M=22,W=2*R*U+2*M,c=R*U+M,P=st.pts[i],cols=['var(--blue)','var(--no)'];
+  const g=$('graph'),R=Q[i].g,M=22,U=Math.round(320/(2*R)),W=2*R*U+2*M,c=R*U+M,P=st.pts[i];
   let s=`<svg viewBox="0 0 ${W} ${W}">`;
   for(let k=-R;k<=R;k++){const p=c+k*U;s+=`<line x1="${p}" y1="${M}" x2="${p}" y2="${W-M}" stroke="var(--line)" stroke-width="${k?1:0}"/><line x1="${M}" y1="${p}" x2="${W-M}" y2="${p}" stroke="var(--line)" stroke-width="${k?1:0}"/>`}
   s+=`<line x1="${M-8}" y1="${c}" x2="${W-M+8}" y2="${c}" stroke="var(--ink)" stroke-width="2"/><line x1="${c}" y1="${M-8}" x2="${c}" y2="${W-M+8}" stroke="var(--ink)" stroke-width="2"/>`;
-  for(let k=-R;k<=R;k++){if(!k)continue;const p=c+k*U;s+=`<text x="${p}" y="${c+16}" font-size="11" text-anchor="middle" fill="var(--mute)">${k}</text><text x="${c-6}" y="${c-k*U+4}" font-size="11" text-anchor="end" fill="var(--mute)">${k}</text>`}
-  s+=`<text x="${W-M+4}" y="${c-8}" font-size="13" fill="var(--ink)" font-style="italic">x</text><text x="${c+8}" y="${M-2}" font-size="13" fill="var(--ink)" font-style="italic">y</text>`;
-  s+=`<clipPath id="gc"><rect x="${M}" y="${M}" width="${2*R*U}" height="${2*R*U}"/></clipPath>`;
-  for(let L=0;L+1<P.length;L+=2){const[a,b]=[P[L],P[L+1]];if(a[0]===b[0]&&a[1]===b[1])continue;const dx=b[0]-a[0],dy=b[1]-a[1],t=40;const x1=a[0]-dx*t,y1=a[1]-dy*t,x2=a[0]+dx*t,y2=a[1]+dy*t;
-    s+=`<line clip-path="url(#gc)" x1="${c+x1*U}" y1="${c-y1*U}" x2="${c+x2*U}" y2="${c-y2*U}" stroke="${cols[(L/2)%2]}" stroke-width="3"/>`}
-  P.forEach((p,k)=>s+=`<circle cx="${c+p[0]*U}" cy="${c-p[1]*U}" r="6" fill="${cols[Math.floor(k/2)%2]}" stroke="var(--bg)" stroke-width="2"/>`);
+  for(let k=-R;k<=R;k+=2){if(!k)continue;const p=c+k*U;s+=`<text x="${p}" y="${c+15}" font-size="10" text-anchor="middle" fill="var(--mute)">${k}</text><text x="${c-5}" y="${c-k*U+3.5}" font-size="10" text-anchor="end" fill="var(--mute)">${k}</text>`}
+  const sp=[...P].sort((a,b)=>a[0]-b[0]);
+  if(sp.length>1)s+=`<polyline points="${sp.map(p=>`${c+p[0]*U},${c-p[1]*U}`).join(' ')}" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round"/>`;
+  P.forEach(p=>s+=`<circle cx="${c+p[0]*U}" cy="${c-p[1]*U}" r="5.5" fill="var(--blue)" stroke="var(--bg)" stroke-width="2"/>`);
   g.innerHTML=s+'</svg>';
   const svg=g.firstChild;
   svg.onclick=e=>{const b=svg.getBoundingClientRect(),sx=(e.clientX-b.left)*W/b.width,sy=(e.clientY-b.top)*W/b.height;const x=Math.round((sx-c)/U),y=Math.round((c-sy)/U);if(Math.abs(x)>R||Math.abs(y)>R)return;st.pts[i].push([x,y]);save();drawGraph(i)};
 }
 
-/* code: encodes questions attempted and correct */
-function makeCode(att,cor){const n=att*13+cor,m=n*100+(n*37+11)%100,x=m+16900*Math.floor(Math.random()*5);return String((x*7919)%90000+10000)}
+/* code: encodes questions answered and correct (N questions) */
+const B=N+1,SPAN=(N*B+N+1)*20;
+function makeCode(att,cor){const n=att*B+cor,mm=n*20+(n*7+3)%20,x=mm+SPAN*Math.floor(Math.random()*Math.floor(90000/SPAN));return String((x*7919)%90000+10000)}
 function finish(){
   const att=st.r.filter(r=>r.done).length,cor=st.r.filter(r=>r.done&&r.ok).length,left=N-att;
-  if(st.code){const y=+st.code-10000,x=(y*67679)%90000,n=Math.floor((x%16900)/100);if(Math.floor(n/13)!==att||n%13!==cor)st.code=null}
+  if(st.code){const x=((+st.code-10000)*67679)%90000,n=Math.floor((x%SPAN)/20);if(Math.floor(n/B)!==att||n%B!==cor)st.code=null}
   $('slide').innerHTML=`<div class="card finish"><h2>${st.code?'Your review code':'Finish your review'}</h2>
   <div class="tally"><div><b>${att}</b>answered</div><div><b>${cor}</b>correct</div><div><b>${att-cor}</b>incorrect</div></div>
-  ${left?`<p>You have <strong>${left}</strong> question${left===1?'':'s'} left: ${st.r.map((r,i)=>r.done?'':`<button class="small" data-g="${i}">${i+1}</button>`).join(' ')}</p>`:'<p>You answered every question. Nice work.</p>'}
+  ${left?`<p>You have <strong>${left}</strong> question${left===1?'':'s'} left: ${st.r.map((r,i)=>r.done?'':`<button class="small" data-g="${i}">${Q[i].num}</button>`).join(' ')}</p>`:'<p>You answered every question. Nice work.</p>'}
   ${st.code?`<p>Write this code down with your name and hand it to your teacher.</p><div class="code">${st.code}</div><p style="color:var(--mute);font-size:14px">If you answer more questions, come back here for a new code.</p>`:`<button class="btn" id="getCode">Get my code</button>`}
   <hr style="border:0;border-top:1px solid var(--line);margin:28px 0 16px"><div id="resetBox"><button class="small" id="reset">Start over (new student)</button></div></div>`;
   document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>go(+b.dataset.g));
   if($('getCode'))$('getCode').onclick=()=>{st.code=makeCode(att,cor);save();render()};
-  $('reset').onclick=()=>{$('resetBox').innerHTML=`<span class="warn">Erase all answers on this device?</span> <button class="small" id="yes">Yes, erase</button> <button class="small" id="no">Cancel</button>`;$('no').onclick=render;$('yes').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}st={cur:0,r:Q.map(()=>({done:false,ok:false,v:null,hint:0})),pts:Q.map(()=>[]),wb:Q.map(()=>[]),code:null};render()}};
+  $('reset').onclick=()=>{$('resetBox').innerHTML=`<span class="warn">Erase all answers on this device?</span> <button class="small" id="yes">Yes, erase</button> <button class="small" id="no">Cancel</button>`;$('no').onclick=render;$('yes').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}st=fresh();render()}};
 }
 
 /* whiteboard */
